@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azra’s Pet House — Pet Cosmetics &amp; Modern Dog Boutique</title>
+  <title>Azra’s Pet House — Kozmetika za ljubljenčke in pasji butik</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -605,8 +605,8 @@
   </style>
 </head>
 <body>
-  <div id="ribbonText" class="ribbon">
-    Botanical Pet Cosmetics &amp; Dog Essentials • Free EU shipping over €50 • Use code <strong>AZRA10</strong> for 10% off
+  <div id="ribbonText" class="ribbon" data-i18n="ribbonHtml">
+    Botanična kozmetika za ljubljenčke &amp; oprema za pse • Brezplačna dostava nad 50 € • Koda za popust: <strong>AZRA10</strong>
   </div>
 
   <header class="header">
@@ -717,11 +717,11 @@
           </div>
 
           <div class="search-wrap">
-            <input id="searchInput" type="search" class="search-input" placeholder="Search shampoo, balm, collar..." />
-            <select id="sortSelect" class="sort-select" aria-label="Sort products">
-              <option value="featured">Featured</option>
-              <option value="low">Price: Low to High</option>
-              <option value="high">Price: High to Low</option>
+            <input id="searchInput" type="search" class="search-input" placeholder="Išči šampon, balzam, povodec..." />
+            <select id="sortSelect" class="sort-select" aria-label="Razvrsti izdelke">
+              <option value="featured">Priporočeno</option>
+              <option value="low">Cena: najnižja najprej</option>
+              <option value="high">Cena: najvišja najprej</option>
             </select>
           </div>
         </div>
@@ -738,7 +738,7 @@
           <span class="eyebrow" data-i18n="routEyebrow">The 3-Step Spa Ritual</span>
           <h2 id="routTitle">Salon-soft coat care at home in 10 minutes.</h2>
           <p id="routSub" style="color:var(--ink-500);">
-            Dog skin has a higher pH than human skin (around 6.5–7.5). Every Azra’s Pet House cosmetic formula is balanced specifically for pets so their coat stays clean, calm, and naturally hydrated.
+            Pasja koža ima višji pH kot človeška (okoli 6,5–7,5). Vsak izdelek Azra’s Pet House je prilagojen posebej hišnim ljubljenčkom, da kožuh ostane čist, miren in naravno navlažen.
           </p>
           <ul class="routine-list">
             <li data-i18n="step1"><strong>1. Cleanse:</strong> Oat &amp; Chamomile Coat Shampoo lifts mud gently without stripping coat oils.</li>
@@ -772,8 +772,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Azra’s Pet House. All rights reserved.</span>
-        <span>Promo code: <strong>AZRA10</strong> (10% off)</span>
+        <span data-i18n="footerRights">© 2026 Azra’s Pet House. Vse pravice pridržane.</span>
+        <span data-i18n="footerPromoHtml">Koda za popust: <strong>AZRA10</strong> (10 % popusta)</span>
       </div>
     </div>
   </footer>
@@ -794,8 +794,8 @@
     <div id="cartItems" class="drawer-body"></div>
     <div class="drawer-foot">
       <div class="promo-row">
-        <input id="promoInput" type="text" placeholder="Promo code (try AZRA10)" />
-        <button id="applyPromoBtn" type="button" class="btn-info">Apply</button>
+        <input id="promoInput" type="text" placeholder="Promocijska koda (npr. AZRA10)" />
+        <button id="applyPromoBtn" type="button" class="btn-info" data-i18n="applyLabel">Uporabi</button>
       </div>
       <div class="total-row">
         <span data-i18n="totalLabel">Total</span>
@@ -856,8 +856,8 @@
         img: './assets/prod-coat-cosmetics.jpg',
         basePrice: 16,
         variants: [
-          { label: '50 ml Tin', delta: 0 },
-          { label: '100 ml Tin', delta: 8 }
+          { label: '50 ml (doza)', labelEn: '50 ml Tin', delta: 0 },
+          { label: '100 ml (doza)', labelEn: '100 ml Tin', delta: 8 }
         ]
       },
       {
@@ -916,9 +916,9 @@
         img: './assets/prod-dog-gear.jpg',
         basePrice: 44,
         variants: [
-          { label: 'Size S', delta: 0 },
-          { label: 'Size M', delta: 4 },
-          { label: 'Size L', delta: 8 }
+          { label: 'Velikost S', labelEn: 'Size S', delta: 0 },
+          { label: 'Velikost M', labelEn: 'Size M', delta: 4 },
+          { label: 'Velikost L', labelEn: 'Size L', delta: 8 }
         ]
       },
       {
@@ -937,7 +937,7 @@
         img: './assets/prod-dog-gear.jpg',
         basePrice: 26,
         variants: [
-          { label: 'All Coats', delta: 0 }
+          { label: 'Vsi tipi dlake', labelEn: 'All Coats', delta: 0 }
         ]
       },
       {
@@ -956,8 +956,8 @@
         img: './assets/prod-dog-bed-bowl.jpg',
         basePrice: 89,
         variants: [
-          { label: 'Medium (75 cm)', delta: 0 },
-          { label: 'Large (95 cm)', delta: 25 }
+          { label: 'Srednja (75 cm)', labelEn: 'Medium (75 cm)', delta: 0 },
+          { label: 'Velika (95 cm)', labelEn: 'Large (95 cm)', delta: 25 }
         ]
       },
       {
@@ -976,8 +976,8 @@
         img: './assets/prod-dog-bed-bowl.jpg',
         basePrice: 38,
         variants: [
-          { label: 'Single Bowl', delta: -12 },
-          { label: 'Duo + Rope', delta: 0 }
+          { label: '1 posodica', labelEn: 'Single Bowl', delta: -12 },
+          { label: '2 posodici + vrv', labelEn: 'Duo + Rope', delta: 0 }
         ]
       }
     ];
@@ -1027,7 +1027,12 @@
         totalLabel: 'Total',
         checkoutLabel: 'Complete Demo Order →',
         addBtn: 'Add to Bag',
-        infoBtn: 'Ingredients'
+        infoBtn: 'Ingredients',
+        ribbonHtml: 'Botanical Pet Cosmetics &amp; Dog Essentials • Free EU shipping over €50 • Code: <strong>AZRA10</strong> (10% off)',
+        routSubText: 'Dog skin has a higher pH than human skin (around 6.5–7.5). Every Azra’s Pet House cosmetic formula is balanced specifically for pets so their coat stays clean, calm, and naturally hydrated.',
+        footerRights: '© 2026 Azra’s Pet House. All rights reserved.',
+        footerPromoHtml: 'Promo code: <strong>AZRA10</strong> (10% off)',
+        applyLabel: 'Apply'
       },
       sl: {
         navShop: 'Vsi izdelki',
@@ -1073,11 +1078,16 @@
         totalLabel: 'Skupaj',
         checkoutLabel: 'Oddaj testno naročilo →',
         addBtn: 'V košarico',
-        infoBtn: 'Sestavine'
+        infoBtn: 'Sestavine',
+        ribbonHtml: 'Botanična kozmetika za ljubljenčke &amp; oprema za pse • Brezplačna dostava nad 50 € • Koda za popust: <strong>AZRA10</strong>',
+        routSubText: 'Pasja koža ima višji pH kot človeška (okoli 6,5–7,5). Vsak izdelek Azra’s Pet House je prilagojen posebej hišnim ljubljenčkom, da kožuh ostane čist, miren in naravno navlažen.',
+        footerRights: '© 2026 Azra’s Pet House. Vse pravice pridržane.',
+        footerPromoHtml: 'Koda za popust: <strong>AZRA10</strong> (10 % popusta)',
+        applyLabel: 'Uporabi'
       }
     };
 
-    let lang = 'en';
+    let lang = 'sl';
     let currentCategory = 'all';
     let searchTerm = '';
     let sortMode = 'featured';
@@ -1108,8 +1118,21 @@
         if (dict[key].includes('<strong>')) el.innerHTML = dict[key];
         else el.textContent = dict[key];
       });
+      document.documentElement.lang = lang;
       document.getElementById('shopTitle').textContent = dict.shopTitle;
       document.getElementById('routTitle').textContent = dict.routTitle;
+      document.getElementById('routSub').textContent = dict.routSubText;
+      document.getElementById('promoInput').placeholder = lang === 'en' ? 'Promo code (try AZRA10)' : 'Promocijska koda (npr. AZRA10)';
+      const sortOpts = document.getElementById('sortSelect').options;
+      if (lang === 'en') {
+        sortOpts[0].text = 'Featured';
+        sortOpts[1].text = 'Price: Low to High';
+        sortOpts[2].text = 'Price: High to Low';
+      } else {
+        sortOpts[0].text = 'Priporočeno';
+        sortOpts[1].text = 'Cena: najnižja najprej';
+        sortOpts[2].text = 'Cena: najvišja najprej';
+      }
       document.getElementById('heroTitle').innerHTML = lang === 'en'
         ? 'Clean botanical care for <em>happy paws &amp; glossy coats.</em>'
         : 'Botanična nega za <em>zdrave tačke in sijočo dlako.</em>';
@@ -1168,7 +1191,7 @@
             </div>
             <p class="card-desc">${lang === 'en' ? p.descEn : p.descSl}</p>
             <div class="variants">
-              ${p.variants.map((v, idx) => `<button type="button" class="var-btn ${idx === vIdx ? 'active' : ''}" data-pid="${p.id}" data-vidx="${idx}">${v.label}</button>`).join('')}
+              ${p.variants.map((v, idx) => `<button type="button" class="var-btn ${idx === vIdx ? 'active' : ''}" data-pid="${p.id}" data-vidx="${idx}">${lang === 'en' && v.labelEn ? v.labelEn : v.label}</button>`).join('')}
             </div>
             <div class="card-actions">
               <button type="button" class="btn-add" data-add="${p.id}">${dict.addBtn} · €${price}</button>
