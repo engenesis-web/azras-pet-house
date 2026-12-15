@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azra’s Pet House — Pet Cosmetics &amp; Modern Dog Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fbfaf6;
+      --bg-sand: #f3efe6;
+      --bg-white: #ffffff;
+      --ink-900: #1f2421;
+      --ink-700: #3c4540;
+      --ink-500: #66706a;
+      --sage-900: #263d31;
+      --sage-700: #3d5e4c;
+      --sage-100: #e7efe9;
+      --amber-600: #b9754d;
+      --amber-100: #f6ebe3;
+      --border: #e5dfd2;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-soft: 0 22px 48px -24px rgba(31, 36, 33, 0.16);
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-cream);
+      color: var(--ink-900);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    button, input, select { font: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: 100%; max-width: 1220px; margin-inline: auto; padding-inline: 1.35rem; }
+
+    /* Announcement Bar */
+    .ribbon {
+      background: var(--sage-900);
+      color: #f4f1ea;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      padding: 0.58rem 1rem;
+      font-weight: 500;
+    }
+    .ribbon strong { color: #f1c6aa; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(251, 250, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--sage-900);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .nav-links {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 1.85rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-700);
+    }
+    .nav-links a:hover { color: var(--sage-700); }
+    @media (min-width: 860px) { .nav-links { display: flex; } }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lang-btn:hover { background: var(--bg-sand); }
+    .bag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--sage-900);
+      color: #fff;
+      padding: 0.52rem 1.15rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .bag-btn:hover { background: var(--sage-700); transform: translateY(-1px); }
+    .bag-count {
+      background: var(--amber-600);
+      color: #fff;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 0.74rem;
+      padding-inline: 5px;
+    }
+
+    /* Hero */
+    .hero { padding-block: 2.75rem 4rem; }
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 920px) {
+      .hero-grid { grid-template-columns: 0.95fr 1.05fr; gap: 3.5rem; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--sage-100);
+      color: var(--sage-900);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.7vw, 4.05rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 1rem 0 1.15rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--amber-600); font-weight: 400; }
+    .hero-sub {
+      color: var(--ink-500);
+      font-size: 1.02rem;
+      max-width: 52ch;
+      margin: 0 0 1.8rem;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--sage-900);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.88rem 1.8rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--sage-700); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-white);
+      color: var(--ink-900);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.88rem 1.55rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--bg-sand); }
+
+    .hero-trust {
+      margin-top: 2rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-500);
+    }
+    .hero-trust strong { display: block; color: var(--ink-900); font-size: 0.92rem; }
+
+    .hero-media { position: relative; }
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 16/11;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+    .hero-badge {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.18);
+    }
+    .hero-badge strong { display: block; color: var(--sage-900); }
+
+    /* Highlights Strip */
+    .pillars {
+      background: var(--bg-sand);
+      border-block: 1px solid var(--border);
+      padding-block: 2rem;
+    }
+    .pillars-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+    .pillar {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .pillar h3 { margin: 0 0 0.2rem; font-size: 0.94rem; }
+    .pillar p { margin: 0; font-size: 0.82rem; color: var(--ink-500); }
+
+    /* Shop Section */
+    .shop { padding-block: 4.2rem; }
+    .shop-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .shop-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      margin: 0.45rem 0 0;
+      letter-spacing: -0.02em;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      border-radius: 999px;
+      padding: 0.48rem 1.05rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill.active {
+      background: var(--sage-900);
+      color: #fff;
+      border-color: var(--sage-900);
+    }
+    .search-wrap {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .search-input, .sort-select {
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      border-radius: 999px;
+      padding: 0.48rem 1rem;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .search-input:focus, .sort-select:focus { border-color: var(--sage-700); }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      gap: 1.65rem;
+      grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+    }
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .card-media { position: relative; aspect-ratio: 4/4.3; overflow: hidden; background: var(--bg-sand); }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s; }
+    .card:hover .card-media img { transform: scale(1.03); }
+    .card-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.68rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sage-900);
+    }
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.5rem;
+    }
+    .card-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-600);
+    }
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .card-price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--sage-900);
+      white-space: nowrap;
+    }
+    .card-desc { font-size: 0.84rem; color: var(--ink-500); margin: 0; flex: 1; }
+    .variants { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
+    .var-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      border-radius: 8px;
+      padding: 0.26rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .var-btn.active {
+      border-color: var(--sage-900);
+      background: var(--sage-100);
+      color: var(--sage-900);
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+    .btn-add {
+      border: none;
+      border-radius: 10px;
+      background: var(--sage-900);
+      color: #fff;
+      padding: 0.68rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-add:hover { background: var(--sage-700); }
+    .btn-info {
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      border-radius: 10px;
+      padding: 0.68rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-info:hover { background: var(--bg-sand); }
+
+    /* Routine Split Banner */
+    .routine {
+      background: var(--bg-white);
+      border-block: 1px solid var(--border);
+      padding-block: 4rem;
+    }
+    .routine-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 860px) { .routine-grid { grid-template-columns: 1fr 1fr; } }
+    .routine-img {
+      border-radius: var(--radius-lg);
+      aspect-ratio: 4/3;
+      width: 100%;
+      object-fit: cover;
+      box-shadow: var(--shadow-soft);
+    }
+    .routine h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      margin: 0.6rem 0 1rem;
+    }
+    .routine-list {
+      list-style: none;
+      margin: 1.25rem 0 1.75rem;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .routine-list li {
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--sage-900);
+      color: #e6e3da;
+      padding-block: 3.2rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .footer h4 { font-family: var(--font-serif); margin: 0 0 0.65rem; font-size: 1.2rem; color: #fff; }
+    .footer p, .footer li { font-size: 0.86rem; color: #cbd5ce; margin: 0.25rem 0; list-style: none; }
+    .footer ul { padding: 0; margin: 0; }
+    .footer-bottom {
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: #aebcb3;
+    }
+
+    /* Drawer & Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 22, 0.5);
+      z-index: 90;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(430px, 100vw);
+      background: var(--bg-white);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(105%);
+      transition: transform 0.25s ease;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 1.15rem 1.3rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h3 { font-family: var(--font-serif); margin: 0; font-size: 1.4rem; }
+    .icon-close {
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .ship-bar-wrap { padding: 0.85rem 1.3rem; background: var(--bg-sand); border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+    .ship-track { height: 7px; border-radius: 999px; background: #dcd5c5; margin-top: 0.45rem; overflow: hidden; }
+    .ship-fill { height: 100%; width: 0%; background: var(--sage-700); transition: width 0.25s; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 1.15rem 1.3rem; display: grid; gap: 0.9rem; align-content: start; }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 0.8rem;
+      align-items: center;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-cream);
+    }
+    .cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 9px; }
+    .qty-row { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.35rem; }
+    .qty-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 700; }
+    .drawer-foot { padding: 1.15rem 1.3rem; border-top: 1px solid var(--border); background: var(--bg-cream); display: grid; gap: 0.75rem; }
+    .promo-row { display: flex; gap: 0.5rem; }
+    .promo-row input { flex: 1; border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem 0.75rem; background: #fff; font-size: 0.85rem; }
+    .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: none;
+      place-items: center;
+      padding: 1rem;
+    }
+    .modal.open { display: grid; }
+    .modal-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: var(--sage-900);
+      color: #fff;
+      padding: 0.72rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 120;
+      transition: transform 0.25s;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="ribbonText" class="ribbon">
+    Botanical Pet Cosmetics &amp; Dog Essentials • Free EU shipping over €50 • Use code <strong>AZRA10</strong> for 10% off
+  </div>
+
+  <header class="header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">🐾</span>
+        <span>Azra’s Pet House</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#shop" data-i18n="navShop">Shop All</a></li>
+        <li><a href="#cosmeticsLink" onclick="setCategory('cosmetics')" data-i18n="navCosmetics">Pet Cosmetics</a></li>
+        <li><a href="#dogLink" onclick="setCategory('dogs')" data-i18n="navDogs">Dog Essentials</a></li>
+        <li><a href="#routine" data-i18n="navRoutine">Care Ritual</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="langToggle" type="button" class="lang-btn" title="Switch language">SL / EN</button>
+        <button id="openCartBtn" type="button" class="bag-btn">
+          <span data-i18n="bagLabel">Bag</span>
+          <span id="bagCount" class="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="heroEyebrow">Azra’s Pet House • Coat Care &amp; Dog Living</span>
+          <h1 id="heroTitle">Clean botanical care for <em>happy paws &amp; glossy coats.</em></h1>
+          <p id="heroSub" class="hero-sub">
+            Thoughtfully formulated shampoos, soothing paw balms, and modern everyday essentials for dogs — designed with gentle botanical ingredients and zero harsh sulfates.
+          </p>
+          <div class="hero-ctas">
+            <a href="#shop" class="btn-primary" data-i18n="heroCta">Shop Storefront →</a>
+            <button type="button" class="btn-outline" onclick="filterToCosmetics()" data-i18n="heroCta2">Explore Pet Cosmetics</button>
+          </div>
+
+          <div class="hero-trust">
+            <div><strong data-i18n="trust1Title">pH Balanced</strong><span data-i18n="trust1Sub">Safe for sensitive skin</span></div>
+            <div><strong data-i18n="trust2Title">100% Vet-Checked</strong><span data-i18n="trust2Sub">Oat, aloe &amp; chamomile</span></div>
+            <div><strong data-i18n="trust3Title">Free Shipping €50+</strong><span data-i18n="trust3Sub">24h dispatch in EU</span></div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img class="hero-img" src="./assets/hero-pet-house.jpg" alt="Azra's Pet House modern dog cosmetics and home essentials" />
+          <div class="hero-badge">
+            <strong data-i18n="badgeTitle">Bestseller Bundle: Coat + Paw Care</strong>
+            <span data-i18n="badgeSub">Shampoo + Balm + Brush from €58</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillars -->
+    <section class="pillars">
+      <div class="container pillars-grid">
+        <div class="pillar">
+          <div class="pillar-icon">🌿</div>
+          <div>
+            <h3 data-i18n="pil1Title">Botanical Pet Cosmetics</h3>
+            <p data-i18n="pil1Sub">Oatmeal, chamomile &amp; shea butter formulas with zero parabens.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🐕</div>
+          <div>
+            <h3 data-i18n="pil2Title">Everyday Dog Essentials</h3>
+            <p data-i18n="pil2Sub">Woven leashes, ceramic bowls &amp; orthopedic bouclé beds.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">✨</div>
+          <div>
+            <h3 data-i18n="pil3Title">Groomer Approved</h3>
+            <p data-i18n="pil3Sub">Easy detangling for puppies, doodles, and double coats.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📦</div>
+          <div>
+            <h3 data-i18n="pil4Title">Fast Local &amp; EU Delivery</h3>
+            <p data-i18n="pil4Sub">Carefully packed plastic-free with a 30-day love guarantee.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Shop Grid -->
+    <section id="shop" class="shop">
+      <div class="container">
+        <div class="shop-head">
+          <div>
+            <span class="eyebrow" data-i18n="shopEyebrow">Live Storefront • Transparent EUR Pricing</span>
+            <h2 id="shopTitle">Pet Cosmetics &amp; Dog Essentials</h2>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div id="filterPills" class="filter-pills">
+            <button type="button" class="filter-pill active" data-cat="all" data-i18n="catAll">All Products (8)</button>
+            <button type="button" class="filter-pill" data-cat="cosmetics" data-i18n="catCosmetics">Pet Cosmetics (4)</button>
+            <button type="button" class="filter-pill" data-cat="dogs" data-i18n="catDogs">Dog Gear &amp; Home (4)</button>
+          </div>
+
+          <div class="search-wrap">
+            <input id="searchInput" type="search" class="search-input" placeholder="Search shampoo, balm, collar..." />
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Care Routine Section -->
+    <section id="routine" class="routine">
+      <div class="container routine-grid">
+        <img class="routine-img" src="./assets/prod-coat-cosmetics.jpg" alt="Botanical dog shampoo, paw balm, and coat mist collection" />
+        <div>
+          <span class="eyebrow" data-i18n="routEyebrow">The 3-Step Spa Ritual</span>
+          <h2 id="routTitle">Salon-soft coat care at home in 10 minutes.</h2>
+          <p id="routSub" style="color:var(--ink-500);">
+            Dog skin has a higher pH than human skin (around 6.5–7.5). Every Azra’s Pet House cosmetic formula is balanced specifically for pets so their coat stays clean, calm, and naturally hydrated.
+          </p>
+          <ul class="routine-list">
+            <li data-i18n="step1"><strong>1. Cleanse:</strong> Oat &amp; Chamomile Coat Shampoo lifts mud gently without stripping coat oils.</li>
+            <li data-i18n="step2"><strong>2. Detangle:</strong> Silk Coat Mist softens knots before brushing with the Beechwood Brush.</li>
+            <li data-i18n="step3"><strong>3. Protect:</strong> Shea &amp; Calendula Paw Balm seals dry pads after hot pavement or winter walks.</li>
+          </ul>
+          <a href="#shop" class="btn-primary" data-i18n="routCta">Build Your Dog’s Kit →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Azra’s Pet House</h4>
+          <p data-i18n="footerTag">Modern botanical pet cosmetics &amp; thoughtful dog living essentials.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footerCats">Collections</h4>
+          <ul>
+            <li><a href="#shop" onclick="setCategory('cosmetics')" data-i18n="catCosmetics">Pet Cosmetics (4)</a></li>
+            <li><a href="#shop" onclick="setCategory('dogs')" data-i18n="catDogs">Dog Gear &amp; Home (4)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footerHelp">Customer Care</h4>
+          <p>hello@azraspethouse.com</p>
+          <p data-i18n="footerHours">Mon–Fri · 09:00–17:00 CET</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Azra’s Pet House. All rights reserved.</span>
+        <span>Promo code: <strong>AZRA10</strong> (10% off)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div id="backdrop" class="backdrop"></div>
+
+  <!-- Slide-out Cart Drawer -->
+  <aside id="cartDrawer" class="drawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3 data-i18n="drawerTitle">Your Pet Bag</h3>
+      <button id="closeCartBtn" type="button" class="icon-close">✕</button>
+    </div>
+    <div class="ship-bar-wrap">
+      <div id="shipText">Add €50.00 more for free EU shipping</div>
+      <div class="ship-track"><div id="shipFill" class="ship-fill"></div></div>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="promo-row">
+        <input id="promoInput" type="text" placeholder="Promo code (try AZRA10)" />
+        <button id="applyPromoBtn" type="button" class="btn-info">Apply</button>
+      </div>
+      <div class="total-row">
+        <span data-i18n="totalLabel">Total</span>
+        <span id="cartTotal">€0.00</span>
+      </div>
+      <button id="checkoutBtn" type="button" class="btn-primary" style="width:100%;justify-content:center;" data-i18n="checkoutLabel">Complete Demo Order →</button>
+    </div>
+  </aside>
+
+  <!-- Product Info Modal -->
+  <div id="infoModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="closeModalBtn" type="button" class="icon-close" style="position:absolute;top:1rem;right:1rem;">✕</button>
+      <span id="modalCat" class="card-cat"></span>
+      <h3 id="modalTitle" style="font-family:var(--font-serif);font-size:1.7rem;margin:0.35rem 0 0.75rem;"></h3>
+      <p id="modalDetails" style="color:var(--ink-700);font-size:0.94rem;margin:0 0 1rem;"></p>
+      <div id="modalSpecs" style="background:var(--bg-sand);border-radius:12px;padding:0.9rem 1rem;font-size:0.85rem;color:var(--ink-700);"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Added to bag</div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'shampoo',
+        category: 'cosmetics',
+        tagEn: 'Bestseller',
+        tagSl: 'Najbolj prodajano',
+        catEn: 'Coat Cosmetics',
+        catSl: 'Kozmetika za dlako',
+        nameEn: 'Oat & Chamomile Coat Shampoo',
+        nameSl: 'Ovsen & Kamilica Šampon za dlako',
+        descEn: 'Ultra-mild botanical cleanser that calms itchy dog skin and leaves fur naturally fluffy.',
+        descSl: 'Nežen botanični šampon, ki pomirja občutljivo pasjo kožo in naredi dlako mehko ter sijočo.',
+        specsEn: 'Key actives: Colloidal Oatmeal, Roman Chamomile, Aloe Vera • pH 6.8 • Vegan & Sulfate-Free',
+        specsSl: 'Aktivne sestavine: koloidni oves, kamilica, aloe vera • pH 6,8 • brez sulfatov in parabenov',
+        img: './assets/prod-coat-cosmetics.jpg',
+        basePrice: 24,
+        variants: [
+          { label: '250 ml', delta: 0 },
+          { label: '500 ml', delta: 12 }
+        ]
+      },
+      {
+        id: 'paw-balm',
+        category: 'cosmetics',
+        tagEn: 'Winter & Summer',
+        tagSl: 'Zaščita tačk',
+        catEn: 'Paw & Nose Care',
+        catSl: 'Nega tačk in smrčka',
+        nameEn: 'Shea & Calendula Paw + Nose Balm',
+        nameSl: 'Karite & Ognjič Balzam za tačke',
+        descEn: 'Fast-absorbing lick-safe balm protecting paws from hot asphalt, snow, and road salt.',
+        descSl: 'Varen, naravni balzam za suhe blazinice in smrček — ščiti pred snegom, soljo in vročim asfaltom.',
+        specsEn: 'Key actives: Organic Shea Butter, Calendula Oil, Candelilla Wax • 100% Lick-Safe',
+        specsSl: 'Sestavine: karitejevo maslo, ognjičevo olje, kandelila vosek • varno ob lizanju',
+        img: './assets/prod-coat-cosmetics.jpg',
+        basePrice: 16,
+        variants: [
+          { label: '50 ml Tin', delta: 0 },
+          { label: '100 ml Tin', delta: 8 }
+        ]
+      },
+      {
+        id: 'detangler',
+        category: 'cosmetics',
+        tagEn: 'Leave-In Spray',
+        tagSl: 'Lažje česanje',
+        catEn: 'Coat Cosmetics',
+        catSl: 'Kozmetika za dlako',
+        nameEn: 'Silk Coat Detangling Mist',
+        nameSl: 'Sprej za razčesavanje dlake',
+        descEn: 'Lightweight aloe and rosemary conditioning mist for effortless knot-free brushing.',
+        descSl: 'Lahek negovalni sprej z aloe vero in rožmarinom za hitro razčesavanje brez cukanja.',
+        specsEn: 'Key actives: Aloe Juice, Oat Amino Acids, Rosemary Hydrosol • No synthetic perfume',
+        specsSl: 'Sestavine: aloe vera, ovsene aminokisline, hidrolat rožmarina • brez umetnih dišav',
+        img: './assets/prod-coat-cosmetics.jpg',
+        basePrice: 21,
+        variants: [
+          { label: '200 ml', delta: 0 },
+          { label: '400 ml', delta: 10 }
+        ]
+      },
+      {
+        id: 'ear-lotion',
+        category: 'cosmetics',
+        tagEn: 'Gentle Care',
+        tagSl: 'Nežna higiena',
+        catEn: 'Eye & Ear Care',
+        catSl: 'Nega ušes in oči',
+        nameEn: 'Botanical Ear & Tear-Stain Lotion',
+        nameSl: 'Botanični losjon za ušesa in oči',
+        descEn: 'Alcohol-free soothing drops that gently clear wax, tear marks, and redness.',
+        descSl: 'Blaga formula brez alkohola za redno čiščenje ušes ter preprečevanje madežev okoli oči.',
+        specsEn: 'Key actives: Witch Hazel, Chamomile Extract, Glycerin • Vet-formulated',
+        specsSl: 'Sestavine: nepozebnik, izvleček kamilice, glicerin • brez alkohola',
+        img: './assets/hero-pet-house.jpg',
+        basePrice: 19,
+        variants: [
+          { label: '150 ml', delta: 0 },
+          { label: '2 × 150 ml', delta: 14 }
+        ]
+      },
+      {
+        id: 'collar-leash',
+        category: 'dogs',
+        tagEn: 'Walk Set',
+        tagSl: 'Set za sprehod',
+        catEn: 'Dog Gear',
+        catSl: 'Oprema za pse',
+        nameEn: 'Woven Sage Collar & Braided Leash Set',
+        nameSl: 'Pletena ovratnica & povodec v žajblju',
+        descEn: 'Soft-touch organic cotton webbing with solid brushed brass hardware built for daily walks.',
+        descSl: 'Mehak bombažni splet z vzdržljivimi medeninastimi zaponkami za udobne vsakodnevne sprehode.',
+        specsEn: 'Materials: Organic Cotton + Brushed Brass • Machine washable on gentle cycle',
+        specsSl: 'Materiali: organski bombaž in medenina • pranje pri 30 °C v vrečki',
+        img: './assets/prod-dog-gear.jpg',
+        basePrice: 44,
+        variants: [
+          { label: 'Size S', delta: 0 },
+          { label: 'Size M', delta: 4 },
+          { label: 'Size L', delta: 8 }
+        ]
+      },
+      {
+        id: 'brush',
+        category: 'dogs',
+        tagEn: 'Natural Wood',
+        tagSl: 'Naraven les',
+        catEn: 'Grooming Tool',
+        catSl: 'Nega in krtače',
+        nameEn: 'Beechwood Soft-Bristle Coat Brush',
+        nameSl: 'Bukova krtača za lesk dlake',
+        descEn: 'Distributes natural coat oils evenly while massaging your dog gently after baths.',
+        descSl: 'Enakomerno porazdeli naravna olja po dlaki in nudi prijetno masažo po kopanju.',
+        specsEn: 'Materials: Oiled European Beechwood + Rounded Bamboo Pins',
+        specsSl: 'Material: oljen bukov les in zaobljene lesene iglice',
+        img: './assets/prod-dog-gear.jpg',
+        basePrice: 26,
+        variants: [
+          { label: 'All Coats', delta: 0 }
+        ]
+      },
+      {
+        id: 'bed',
+        category: 'dogs',
+        tagEn: 'Orthopedic',
+        tagSl: 'Ortopedsko ležišče',
+        catEn: 'Dog Home',
+        catSl: 'Ležišča za pse',
+        nameEn: 'Orthopedic Bouclé Cloud Dog Bed',
+        nameSl: 'Ortopedsko Bouclé ležišče za psa',
+        descEn: 'Supportive dual-density foam core wrapped in a removable, washable oatmeal bouclé cover.',
+        descSl: 'Udobno jedro iz spominske pene in snemljiva pralna prevleka iz tople boucle tkanine.',
+        specsEn: 'Cover: Machine washable 30°C Oatmeal Bouclé • Non-slip linen base',
+        specsSl: 'Prevleka: snemljiva in pralna na 30 °C • nedrseče dno',
+        img: './assets/prod-dog-bed-bowl.jpg',
+        basePrice: 89,
+        variants: [
+          { label: 'Medium (75 cm)', delta: 0 },
+          { label: 'Large (95 cm)', delta: 25 }
+        ]
+      },
+      {
+        id: 'bowls',
+        category: 'dogs',
+        tagEn: 'Bowl + Toy',
+        tagSl: 'Posodici + igrača',
+        catEn: 'Feeding & Play',
+        catSl: 'Prehrana in igra',
+        nameEn: 'Ceramic Feeding Bowl Duo + Rope Toy',
+        nameSl: 'Keramični posodici + bombažna vrv',
+        descEn: 'Heavy dishwasher-safe stoneware water & food bowls paired with a natural cotton chew rope.',
+        descSl: 'Težki keramični posodi za vodo in hrano skupaj z naravno pleteno igračo iz bombaža.',
+        specsEn: 'Material: Lead-free glazed stoneware • Dishwasher & microwave safe',
+        specsSl: 'Material: kakovostna glazirana keramika • primerno za pomivalni stroj',
+        img: './assets/prod-dog-bed-bowl.jpg',
+        basePrice: 38,
+        variants: [
+          { label: 'Single Bowl', delta: -12 },
+          { label: 'Duo + Rope', delta: 0 }
+        ]
+      }
+    ];
+
+    const STRINGS = {
+      en: {
+        navShop: 'Shop All',
+        navCosmetics: 'Pet Cosmetics',
+        navDogs: 'Dog Essentials',
+        navRoutine: 'Care Ritual',
+        bagLabel: 'Bag',
+        heroEyebrow: 'Azra’s Pet House • Coat Care & Dog Living',
+        heroCta: 'Shop Storefront →',
+        heroCta2: 'Explore Pet Cosmetics',
+        trust1Title: 'pH Balanced',
+        trust1Sub: 'Safe for sensitive skin',
+        trust2Title: '100% Vet-Checked',
+        trust2Sub: 'Oat, aloe & chamomile',
+        trust3Title: 'Free Shipping €50+',
+        trust3Sub: '24h dispatch in EU',
+        badgeTitle: 'Bestseller Bundle: Coat + Paw Care',
+        badgeSub: 'Shampoo + Balm + Brush from €58',
+        pil1Title: 'Botanical Pet Cosmetics',
+        pil1Sub: 'Oatmeal, chamomile & shea butter formulas with zero parabens.',
+        pil2Title: 'Everyday Dog Essentials',
+        pil2Sub: 'Woven leashes, ceramic bowls & orthopedic bouclé beds.',
+        pil3Title: 'Groomer Approved',
+        pil3Sub: 'Easy detangling for puppies, doodles, and double coats.',
+        pil4Title: 'Fast Local & EU Delivery',
+        pil4Sub: 'Carefully packed plastic-free with a 30-day love guarantee.',
+        shopEyebrow: 'Live Storefront • Transparent EUR Pricing',
+        shopTitle: 'Pet Cosmetics & Dog Essentials',
+        catAll: 'All Products (8)',
+        catCosmetics: 'Pet Cosmetics (4)',
+        catDogs: 'Dog Gear & Home (4)',
+        routEyebrow: 'The 3-Step Spa Ritual',
+        routTitle: 'Salon-soft coat care at home in 10 minutes.',
+        routCta: 'Build Your Dog’s Kit →',
+        step1: '<strong>1. Cleanse:</strong> Oat & Chamomile Coat Shampoo lifts mud gently without stripping coat oils.',
+        step2: '<strong>2. Detangle:</strong> Silk Coat Mist softens knots before brushing with the Beechwood Brush.',
+        step3: '<strong>3. Protect:</strong> Shea & Calendula Paw Balm seals dry pads after hot pavement or winter walks.',
+        footerTag: 'Modern botanical pet cosmetics & thoughtful dog living essentials.',
+        footerCats: 'Collections',
+        footerHelp: 'Customer Care',
+        footerHours: 'Mon–Fri · 09:00–17:00 CET',
+        drawerTitle: 'Your Pet Bag',
+        totalLabel: 'Total',
+        checkoutLabel: 'Complete Demo Order →',
+        addBtn: 'Add to Bag',
+        infoBtn: 'Ingredients'
+      },
+      sl: {
+        navShop: 'Vsi izdelki',
+        navCosmetics: 'Kozmetika za ljubljenčke',
+        navDogs: 'Oprema za pse',
+        navRoutine: 'Nega dlake',
+        bagLabel: 'Košarica',
+        heroEyebrow: 'Azra’s Pet House • Nega & Oprema za pse',
+        heroCta: 'Poglej trgovino →',
+        heroCta2: 'Kozmetika za ljubljenčke',
+        trust1Title: 'Uravnotežen pH',
+        trust1Sub: 'Varno za občutljivo kožo',
+        trust2Title: 'Naravne sestavine',
+        trust2Sub: 'Oves, kamilica in aloe vera',
+        trust3Title: 'Brezplačna poštnina 50 €+',
+        trust3Sub: 'Odprema v 24 urah',
+        badgeTitle: 'Priljubljen paket: Dlaka + Tačke',
+        badgeSub: 'Šampon + Balzam + Krtača od 58 €',
+        pil1Title: 'Botanična kozmetika',
+        pil1Sub: 'Ovseni in kamilični izvlečki brez sulfatov in parabenov.',
+        pil2Title: 'Sodobna oprema za pse',
+        pil2Sub: 'Pleteni povodci, keramične posodice in ortopedska ležišča.',
+        pil3Title: 'Priporočajo pasji saloni',
+        pil3Sub: 'Za mladičke ter dolgodlake in občutljive pasme.',
+        pil4Title: 'Hitra dostava',
+        pil4Sub: 'Okolju prijazno pakiranje in 30-dnevna garancija zadovoljstva.',
+        shopEyebrow: 'Spletna trgovina • Pregledne cene v €',
+        shopTitle: 'Kozmetika za ljubljenčke in izdelki za pse',
+        catAll: 'Vsi izdelki (8)',
+        catCosmetics: 'Kozmetika za ljubljenčke (4)',
+        catDogs: 'Izdelki in oprema za pse (4)',
+        routEyebrow: '3-stopenjski negovalni ritual',
+        routTitle: 'Mehka in sijoča dlaka doma v 10 minutah.',
+        routCta: 'Sestavi svoj paket →',
+        step1: '<strong>1. Čiščenje:</strong> Šampon z ovsom in kamilico nežno očisti kožuh brez izsuševanja.',
+        step2: '<strong>2. Razčesavanje:</strong> Sprej z aloe vero zmehča vozle pred česanjem z bukovo krtačo.',
+        step3: '<strong>3. Zaščita:</strong> Balzam s karitejem zaščiti blazinice pred soljo, snegom in vročim asfaltom.',
+        footerTag: 'Moderna botanična kozmetika za hišne ljubljenčke in kakovostna oprema za pse.',
+        footerCats: 'Kategorije',
+        footerHelp: 'Podpora strankam',
+        footerHours: 'Pon–Pet · 09:00–17:00',
+        drawerTitle: 'Tvoja košarica',
+        totalLabel: 'Skupaj',
+        checkoutLabel: 'Oddaj testno naročilo →',
+        addBtn: 'V košarico',
+        infoBtn: 'Sestavine'
+      }
+    };
+
+    let lang = 'en';
+    let currentCategory = 'all';
+    let searchTerm = '';
+    let sortMode = 'featured';
+    const selectedVariants = {};
+    let cart = [];
+    let promoApplied = false;
+
+    PRODUCTS.forEach(p => { selectedVariants[p.id] = 0; });
+
+    function getPrice(product, variantIdx) {
+      const v = product.variants[variantIdx] || product.variants[0];
+      return product.basePrice + v.delta;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._azraToast);
+      window._azraToast = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function applyLanguage() {
+      const dict = STRINGS[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (!dict[key]) return;
+        if (dict[key].includes('<strong>')) el.innerHTML = dict[key];
+        else el.textContent = dict[key];
+      });
+      document.getElementById('shopTitle').textContent = dict.shopTitle;
+      document.getElementById('routTitle').textContent = dict.routTitle;
+      document.getElementById('heroTitle').innerHTML = lang === 'en'
+        ? 'Clean botanical care for <em>happy paws &amp; glossy coats.</em>'
+        : 'Botanična nega za <em>zdrave tačke in sijočo dlako.</em>';
+      document.getElementById('heroSub').textContent = lang === 'en'
+        ? 'Thoughtfully formulated shampoos, soothing paw balms, and modern everyday essentials for dogs — designed with gentle botanical ingredients and zero harsh sulfates.'
+        : 'Naravni šamponi, pomirjujoči balzami za tačke ter moderna oprema za pse — od pletenih povodcev do ortopedskih ležišč.';
+      document.getElementById('searchInput').placeholder = lang === 'en'
+        ? 'Search shampoo, balm, collar...'
+        : 'Išči šampon, balzam, povodec...';
+      renderProducts();
+      renderCart();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderProducts();
+    }
+
+    function filterToCosmetics() {
+      setCategory('cosmetics');
+      document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const dict = STRINGS[lang];
+      let list = PRODUCTS.filter(p => {
+        const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+        const text = `${p.nameEn} ${p.nameSl} ${p.descEn} ${p.descSl}`.toLowerCase();
+        const matchesSearch = !searchTerm || text.includes(searchTerm);
+        return matchesCat && matchesSearch;
+      });
+
+      if (sortMode === 'low') list.sort((a, b) => getPrice(a, selectedVariants[a.id]) - getPrice(b, selectedVariants[b.id]));
+      if (sortMode === 'high') list.sort((a, b) => getPrice(b, selectedVariants[b.id]) - getPrice(a, selectedVariants[a.id]));
+
+      grid.innerHTML = '';
+      list.forEach(p => {
+        const vIdx = selectedVariants[p.id] || 0;
+        const price = getPrice(p, vIdx);
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-media">
+            <img src="${p.img}" alt="${lang === 'en' ? p.nameEn : p.nameSl}" />
+            <span class="card-tag">${lang === 'en' ? p.tagEn : p.tagSl}</span>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">${lang === 'en' ? p.catEn : p.catSl}</span>
+            <div class="card-title-row">
+              <h3 class="card-title">${lang === 'en' ? p.nameEn : p.nameSl}</h3>
+              <span class="card-price">€${price}</span>
+            </div>
+            <p class="card-desc">${lang === 'en' ? p.descEn : p.descSl}</p>
+            <div class="variants">
+              ${p.variants.map((v, idx) => `<button type="button" class="var-btn ${idx === vIdx ? 'active' : ''}" data-pid="${p.id}" data-vidx="${idx}">${v.label}</button>`).join('')}
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-add" data-add="${p.id}">${dict.addBtn} · €${price}</button>
+              <button type="button" class="btn-info" data-info="${p.id}">${dict.infoBtn}</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('.var-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedVariants[btn.dataset.pid] = Number(btn.dataset.vidx);
+          renderProducts();
+        });
+      });
+      grid.querySelectorAll('.btn-add').forEach(btn => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.add));
+      });
+      grid.querySelectorAll('.btn-info').forEach(btn => {
+        btn.addEventListener('click', () => openInfoModal(btn.dataset.info));
+      });
+    }
+
+    function addToCart(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const vIdx = selectedVariants[p.id] || 0;
+      const variant = p.variants[vIdx];
+      const unitPrice = getPrice(p, vIdx);
+      const key = `${p.id}-${variant.label}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, id: p.id, variant: variant.label, price: unitPrice, img: p.img, qty: 1 });
+      renderCart();
+      showToast(lang === 'en' ? `Added ${p.nameEn} (€${unitPrice})` : `Dodano: ${p.nameSl} (${unitPrice} €)`);
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('bagCount').textContent = String(totalQty);
+
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color:var(--ink-500);font-size:0.9rem;">${lang === 'en' ? 'Your bag is empty — pick a botanical shampoo or dog essential to begin.' : 'Košarica je prazna — dodaj šampon ali opremo za psa.'}</p>`;
+      } else {
+        container.innerHTML = '';
+        cart.forEach((item, idx) => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          const row = document.createElement('div');
+          row.className = 'cart-item';
+          row.innerHTML = `
+            <img src="${item.img}" alt="" />
+            <div>
+              <strong style="font-size:0.88rem;display:block;">${lang === 'en' ? p.nameEn : p.nameSl}</strong>
+              <span style="font-size:0.76rem;color:var(--ink-500);">${item.variant} · €${item.price}</span>
+              <div class="qty-row">
+                <button type="button" class="qty-btn" data-act="dec" data-idx="${idx}">−</button>
+                <span style="font-size:0.84rem;font-weight:600;">${item.qty}</span>
+                <button type="button" class="qty-btn" data-act="inc" data-idx="${idx}">+</button>
+              </div>
+            </div>
+            <button type="button" class="icon-close" data-act="rem" data-idx="${idx}" title="Remove">✕</button>
+          `;
+          container.appendChild(row);
+        });
+        container.querySelectorAll('[data-act]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            const act = btn.dataset.act;
+            if (act === 'inc') cart[idx].qty += 1;
+            else if (act === 'dec') {
+              cart[idx].qty -= 1;
+              if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            } else if (act === 'rem') cart.splice(idx, 1);
+            renderCart();
+          });
+        });
+      }
+
+      const rawSubtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const finalTotal = promoApplied ? rawSubtotal * 0.9 : rawSubtotal;
+      document.getElementById('cartTotal').textContent = `€${finalTotal.toFixed(2)}`;
+
+      const freeAt = 50;
+      const pct = Math.min(100, (rawSubtotal / freeAt) * 100);
+      document.getElementById('shipFill').style.width = `${pct}%`;
+      const left = Math.max(0, freeAt - rawSubtotal);
+      document.getElementById('shipText').textContent = left === 0
+        ? (lang === 'en' ? '✓ Unlocked FREE EU Shipping!' : '✓ Odklenjena BREZPLAČNA poštnina!')
+        : (lang === 'en' ? `Add €${left.toFixed(2)} more for free EU shipping` : `Do brezplačne poštnine manjka še ${left.toFixed(2)} €`);
+    }
+
+    function openCart() {
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('cartDrawer').classList.add('open');
+    }
+    function closeAllOverlays() {
+      document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('infoModal').classList.remove('open');
+    }
+    function openInfoModal(pid) {
+      const p = PRODUCTS.find(x => x.id === pid);
+      if (!p) return;
+      document.getElementById('modalCat').textContent = lang === 'en' ? p.catEn : p.catSl;
+      document.getElementById('modalTitle').textContent = lang === 'en' ? p.nameEn : p.nameSl;
+      document.getElementById('modalDetails').textContent = lang === 'en' ? p.descEn : p.descSl;
+      document.getElementById('modalSpecs').textContent = lang === 'en' ? p.specsEn : p.specsSl;
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => setCategory(btn.dataset.cat));
+    });
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      sortMode = e.target.value;
+      renderProducts();
+    });
+    document.getElementById('langToggle').addEventListener('click', () => {
+      lang = lang === 'en' ? 'sl' : 'en';
+      applyLanguage();
+    });
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeAllOverlays);
+    document.getElementById('closeModalBtn').addEventListener('click', closeAllOverlays);
+    document.getElementById('backdrop').addEventListener('click', closeAllOverlays);
+
+    document.getElementById('applyPromoBtn').addEventListener('click', () => {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      if (code === 'AZRA10') {
+        promoApplied = true;
+        renderCart();
+        showToast(lang === 'en' ? '10% promo AZRA10 applied!' : 'Koda AZRA10 (10 % popusta) je aktivirana!');
+      } else {
+        showToast(lang === 'en' ? 'Try code AZRA10 for 10% off' : 'Poskusi kodo AZRA10 za 10 % popusta');
+      }
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast(lang === 'en' ? 'Add at least 1 product first' : 'Najprej dodaj vsaj en izdelek');
+        return;
+      }
+      const total = document.getElementById('cartTotal').textContent;
+      cart = [];
+      promoApplied = false;
+      document.getElementById('promoInput').value = '';
+      renderCart();
+      closeAllOverlays();
+      showToast(lang === 'en' ? `Demo order placed (${total})! Thank you.` : `Testno naročilo oddano (${total})! Hvala.`);
+    });
+
+    applyLanguage();
+  </script>
+</body>
+</html>
