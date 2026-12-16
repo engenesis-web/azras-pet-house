@@ -2,7 +2,7 @@
 <html lang="sl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Azra’s Pet House — Kozmetika za ljubljenčke in pasji butik</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,17 +29,21 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
     body {
       margin: 0;
       font-family: var(--font-sans);
       background: var(--bg-cream);
       color: var(--ink-900);
       line-height: 1.6;
+      overflow-x: clip;
+      max-width: 100%;
       -webkit-font-smoothing: antialiased;
     }
+    .hero-grid > *, .pillars-grid > *, .product-grid > *, .routine-grid > *, .footer-grid > *, .hero-trust > * { min-width: 0; }
     img { display: block; max-width: 100%; }
     button, input, select { font: inherit; color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
     a { color: inherit; text-decoration: none; }
 
     .container { width: 100%; max-width: 1220px; margin-inline: auto; padding-inline: 1.35rem; }
@@ -598,10 +602,169 @@
       font-size: 0.86rem;
       font-weight: 600;
       z-index: 120;
+      max-width: calc(100vw - 2rem);
+      text-align: center;
       transition: transform 0.25s;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
+
+    /* Mobile Bottom Thumb-Zone Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background: rgba(251, 250, 246, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 0.45rem 0.6rem calc(0.45rem + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.25rem;
+    }
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      min-height: 48px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--ink-700);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .dock-item:active { background: var(--bg-sand); color: var(--sage-900); }
+    .dock-item.is-accent { background: var(--sage-900); color: #fff; }
+    .dock-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 20px);
+      min-width: 18px;
+      height: 18px;
+      padding-inline: 4px;
+      border-radius: 999px;
+      background: var(--amber-600);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Mobile-First Responsive Optimization (< 768px) */
+    @media (max-width: 767px) {
+      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+      .mobile-dock { display: grid; }
+      .container { padding-inline: 1rem; }
+
+      .ribbon { font-size: 0.71rem; padding: 0.45rem 0.75rem; line-height: 1.35; }
+      .nav-inner { min-height: 58px; gap: 0.5rem; }
+      .brand { font-size: 1.15rem; gap: 0.45rem; }
+      .brand-mark { width: 30px; height: 30px; font-size: 0.88rem; border-radius: 9px; }
+      .nav-actions { gap: 0.4rem; }
+      .lang-btn { min-height: 38px; padding: 0.35rem 0.68rem; font-size: 0.74rem; }
+      .bag-btn { min-height: 38px; padding: 0.4rem 0.78rem; font-size: 0.78rem; }
+
+      .hero { padding-block: 1.25rem 2.2rem; }
+      .hero-grid { gap: 1.35rem; }
+      .hero-media { order: -1; }
+      .hero-img { aspect-ratio: 16/10; border-radius: var(--radius-md); box-shadow: none; border: 1px solid var(--border); }
+      .hero-badge { left: 0.65rem; right: 0.65rem; bottom: 0.65rem; padding: 0.55rem 0.8rem; border-radius: 12px; font-size: 0.75rem; }
+      .eyebrow { font-size: 0.66rem; padding: 0.28rem 0.7rem; }
+      .hero h1 { font-size: clamp(1.9rem, 8.2vw, 2.45rem); margin: 0.65rem 0 0.75rem; }
+      .hero-sub { font-size: 0.93rem; margin-bottom: 1.25rem; }
+      .hero-ctas { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+      .hero-ctas .btn-primary, .hero-ctas .btn-outline { width: 100%; justify-content: center; min-height: 48px; }
+      .hero-trust { margin-top: 1.35rem; padding-top: 1rem; gap: 0.6rem; font-size: 0.72rem; }
+      .hero-trust strong { font-size: 0.82rem; }
+
+      .pillars { padding-block: 1.25rem; }
+      .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+      .pillar { flex-direction: column; gap: 0.4rem; background: var(--bg-white); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem; }
+      .pillar-icon { width: 34px; height: 34px; font-size: 0.95rem; border-radius: 9px; }
+      .pillar h3 { font-size: 0.82rem; line-height: 1.25; }
+      .pillar p { font-size: 0.74rem; line-height: 1.35; }
+
+      .shop { padding-block: 2.35rem; }
+      .shop-head { margin-bottom: 1rem; }
+      .shop-head h2 { font-size: clamp(1.6rem, 6.8vw, 2.05rem); }
+      .controls-row { flex-direction: column; align-items: stretch; gap: 0.75rem; margin-bottom: 1.25rem; }
+      .filter-pills {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; scroll-snap-type: x proximity;
+        margin-inline: -1rem; padding-inline: 1rem; gap: 0.45rem;
+      }
+      .filter-pills::-webkit-scrollbar { display: none; }
+      .filter-pill { flex: 0 0 auto; scroll-snap-align: start; min-height: 40px; padding: 0.45rem 0.95rem; font-size: 0.82rem; }
+      .search-wrap { display: grid; grid-template-columns: 1fr; gap: 0.55rem; width: 100%; }
+      .search-input, .sort-select { width: 100%; font-size: 16px; min-height: 44px; padding: 0.5rem 0.9rem; border-radius: 12px; }
+
+      /* Horizontal mobile app-style storefront cards */
+      .product-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+      .card { display: grid; grid-template-columns: 108px minmax(0, 1fr); border-radius: 12px; }
+      .card:hover { transform: none; box-shadow: none; }
+      .card-media { aspect-ratio: auto; min-height: 156px; height: 100%; }
+      .card-tag { top: 0.4rem; left: 0.4rem; padding: 0.16rem 0.46rem; font-size: 0.62rem; }
+      .card-body { padding: 0.75rem 0.8rem; gap: 0.3rem; }
+      .card-cat { font-size: 0.64rem; }
+      .card-title { font-size: 1.02rem; line-height: 1.2; }
+      .card-price { font-size: 0.98rem; }
+      .card-desc {
+        font-size: 0.76rem; line-height: 1.38;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .variants { gap: 0.3rem; margin-top: 0.15rem; }
+      .var-btn { min-height: 30px; padding: 0.2rem 0.5rem; font-size: 0.7rem; }
+      .card-actions { margin-top: 0.45rem; gap: 0.4rem; }
+      .btn-add { min-height: 40px; padding: 0.5rem 0.65rem; font-size: 0.78rem; }
+      .btn-info { min-height: 40px; padding: 0.5rem 0.65rem; font-size: 0.74rem; }
+
+      .routine { padding-block: 2.5rem; }
+      .routine-grid { gap: 1.35rem; }
+      .routine-img { border-radius: var(--radius-md); box-shadow: none; border: 1px solid var(--border); }
+      .routine .btn-primary { width: 100%; justify-content: center; min-height: 48px; }
+
+      .footer { padding-block: 2.25rem 2rem; }
+
+      /* Bottom-sheet Cart Drawer & Info Modal */
+      .drawer {
+        top: auto; left: 0; right: 0; bottom: 0;
+        width: 100%; max-height: 88dvh;
+        border-radius: 18px 18px 0 0;
+        transform: translateY(105%);
+        box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.22);
+      }
+      .drawer.open { transform: translateY(0); }
+      .drawer::before {
+        content: ''; display: block; width: 40px; height: 4px;
+        border-radius: 999px; background: #cfc8b8; margin: 0.65rem auto 0;
+      }
+      .drawer-head { padding: 0.85rem 1.1rem; }
+      .icon-close { width: 40px; height: 40px; }
+      .drawer-body { max-height: 38dvh; padding: 0.9rem 1.1rem; }
+      .qty-btn { width: 34px; height: 34px; }
+      .drawer-foot { padding: 0.9rem 1.1rem calc(1rem + env(safe-area-inset-bottom)); }
+      .promo-row input { font-size: 16px; min-height: 44px; }
+      .promo-row .btn-info { min-height: 44px; }
+      #checkoutBtn { min-height: 48px; }
+
+      .modal { align-items: flex-end; padding: 0; }
+      .modal-card {
+        max-width: 100%; border-radius: 18px 18px 0 0;
+        padding: 1.25rem 1.1rem calc(1.35rem + env(safe-area-inset-bottom));
+        max-height: 85dvh; overflow-y: auto;
+      }
+      .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    }
   </style>
 </head>
 <body>
@@ -818,6 +981,27 @@
 
   <div id="toast" class="toast">Added to bag</div>
 
+  <!-- Mobile Thumb-Zone Bottom Bar -->
+  <nav class="mobile-dock" aria-label="Mobilna navigacija">
+    <a href="#shop" class="dock-item" onclick="setCategory('all')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span data-i18n="dockShop">Trgovina</span>
+    </a>
+    <button type="button" class="dock-item" onclick="filterToCosmetics()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+      <span data-i18n="dockCosmetics">Kozmetika</span>
+    </button>
+    <button type="button" class="dock-item" onclick="filterToDogs()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span data-i18n="dockDogs">Oprema</span>
+    </button>
+    <button type="button" class="dock-item is-accent" id="mobileDockCartBtn" aria-label="Košarica">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span data-i18n="bagLabel">Košarica</span>
+      <span id="mobileBagCount" class="dock-badge">0</span>
+    </button>
+  </nav>
+
   <script>
     const PRODUCTS = [
       {
@@ -1032,7 +1216,10 @@
         routSubText: 'Dog skin has a higher pH than human skin (around 6.5–7.5). Every Azra’s Pet House cosmetic formula is balanced specifically for pets so their coat stays clean, calm, and naturally hydrated.',
         footerRights: '© 2026 Azra’s Pet House. All rights reserved.',
         footerPromoHtml: 'Promo code: <strong>AZRA10</strong> (10% off)',
-        applyLabel: 'Apply'
+        applyLabel: 'Apply',
+        dockShop: 'Shop',
+        dockCosmetics: 'Cosmetics',
+        dockDogs: 'Dog Gear'
       },
       sl: {
         navShop: 'Vsi izdelki',
@@ -1083,7 +1270,10 @@
         routSubText: 'Pasja koža ima višji pH kot človeška (okoli 6,5–7,5). Vsak izdelek Azra’s Pet House je prilagojen posebej hišnim ljubljenčkom, da kožuh ostane čist, miren in naravno navlažen.',
         footerRights: '© 2026 Azra’s Pet House. Vse pravice pridržane.',
         footerPromoHtml: 'Koda za popust: <strong>AZRA10</strong> (10 % popusta)',
-        applyLabel: 'Uporabi'
+        applyLabel: 'Uporabi',
+        dockShop: 'Trgovina',
+        dockCosmetics: 'Kozmetika',
+        dockDogs: 'Oprema'
       }
     };
 
@@ -1156,6 +1346,11 @@
 
     function filterToCosmetics() {
       setCategory('cosmetics');
+      document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterToDogs() {
+      setCategory('dogs');
       document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1233,6 +1428,8 @@
     function renderCart() {
       const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
       document.getElementById('bagCount').textContent = String(totalQty);
+      const mobCount = document.getElementById('mobileBagCount');
+      if (mobCount) mobCount.textContent = String(totalQty);
 
       const container = document.getElementById('cartItems');
       if (cart.length === 0) {
@@ -1321,6 +1518,8 @@
       applyLanguage();
     });
     document.getElementById('openCartBtn').addEventListener('click', openCart);
+    const mobileDockCartBtn = document.getElementById('mobileDockCartBtn');
+    if (mobileDockCartBtn) mobileDockCartBtn.addEventListener('click', openCart);
     document.getElementById('closeCartBtn').addEventListener('click', closeAllOverlays);
     document.getElementById('closeModalBtn').addEventListener('click', closeAllOverlays);
     document.getElementById('backdrop').addEventListener('click', closeAllOverlays);
